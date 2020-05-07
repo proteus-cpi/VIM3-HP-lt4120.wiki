@@ -133,3 +133,7 @@ wwan0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 
 Turning off the radio sometimes causes the connection also goes down. (check with ```ifconfig wwan0```). In this case need to issue ```nmcli c up TPG``` after the ```nmcli r wwan on``` to get the connection back.
 
+## Modify the connection properties
+
+
+
