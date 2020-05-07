@@ -129,11 +129,28 @@ wwan0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         RX errors 0  dropped 0  overruns 0  frame 0
         TX packets 549  bytes 69911 (69.9 KB)
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
-...
+
+```
 
 Turning off the radio sometimes causes the connection also goes down. (check with ```ifconfig wwan0```). In this case need to issue ```nmcli c up TPG``` after the ```nmcli r wwan on``` to get the connection back.
 
 ## Modify the connection properties
+
+Modify properties of connections.
+
+Turn on/off autoconnect
+
+```
+nmcli con mod f2041c59-1caa-4b8a-aac4-1560e52cec1b autoconnect yes
+```
+
+Add a DNS
+
+```
+nmcli con mod f2041c59-1caa-4b8a-aac4-1560e52cec1b +ipv4.dns 8.8.4.4
+```
+
+
 
 
 
