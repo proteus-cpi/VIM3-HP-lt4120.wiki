@@ -168,5 +168,11 @@ nmcli> quit
 *** have to find a way to specify these are connection creation!
 
 
+## Problems
 
+1. After a warm reset (reboot without power cycling), the wwan refuses to come up
+   * ```mmcli -L``` however shows the device as recognized and ```mmcli -m 0``` shows it to be active and registered!
+   * ```sudo nmcli c up f2041c59-1caa-4b8a-aac4-1560e52cec1b``` normally fails.
+   * ```sudo nmcli r wwan off``` followed by ```sudo nmcli r wwan on``` and a subsequent ```sudo nmcli c up XXXX ...``` some times recovers. But some times ```sudo nmcli r wwan off``` gets ignored (as indicated by the modem active led on the VIM3 extender board.
+   * Repeating it some times recovers!
 
