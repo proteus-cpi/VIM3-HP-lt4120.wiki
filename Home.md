@@ -150,6 +150,22 @@ Add a DNS
 nmcli con mod f2041c59-1caa-4b8a-aac4-1560e52cec1b +ipv4.dns 8.8.4.4
 ```
 
+Disable IPv6
+
+```
+sudo nmcli c modify f2041c59-1caa-4b8a-aac4-1560e52cec1b ipv6.method ignore
+
+```
+Check with
+
+```
+sudo nmcli connection edit type gsm con-name f2041c59-1caa-4b8a-aac4-1560e52cec1b
+
+nmcli> print ipv6.method
+nmcli> quit
+```
+
+*** have to find a way to specify these are connection creation!
 
 
 
