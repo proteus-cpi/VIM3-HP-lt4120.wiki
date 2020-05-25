@@ -69,11 +69,15 @@ VIMx.Ubuntu-xfce-bionic_Linux-4.9_arm64_V20191231.emmc.kresq
 VIMx.Ubuntu.mainline.5.5.xfce.bionic.test.emmc.kresq
 VIMx.Volumio.last.emmc.kresq
 ```
-Then issue
+Then issue (e.g.)
 
 ```
+curl -s https://dl.khadas.com/.mega | sh -s - VIM3 VIMx.Ubuntu-xfce-bionic_Linux-4.9_arm64_V20191231.emmc.kresq > /dev/mmcblk0
 
 ```
+Where `/dev/mmcblk0` is the device corresponding to eMMC ( detected by the -i command for e.g.).
+
+While running on target use `/dev/mmcblk1` to write to SD card.
 
 ### Command to download and write image to a device
 
