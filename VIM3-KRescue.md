@@ -40,3 +40,45 @@ Where replace ``` /dev/mmcblk? ``` with the device for `eMMC` or `SD` as identif
 
 This command can also used to write Krescue to `SD Card` from a linux host by replacing `/dev/mmcblk?` with `/dev/sdX` (e.g. `/dev/sdc`) where `sdX` is thedevice corresponding to the SD Card.
 
+## To write an image to eMMC or SD
+
+First list the images available online:
+
+```
+curl -sfL dl.khadas.com/.mega | sh -s - -l
+```
+
+Produces the list:
+
+```
+# curl -jkfL https://dl.khadas.com/Firmware/Krescue/images
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   254  100   254    0     0    258      0 --:--:-- --:--:-- --:--:--   258
+100  8738    0  8738    0     0   7069      0 --:--:--  0:00:01 --:--:--  7069
+VIM1.Android.Pie_V200317.emmc.kresq
+VIM1.Android.TV.v2.0-20200130.DEBUG.SC.emmc.kresq
+VIM1.Android_Nougat_V180619.emmc.kresq
+...
+...
+VIMx.OpenWrt.19.07.2.servers.v0.62.emmc.kresq
+VIMx.OpenWrt.19.07.2.servers.v0.63.emmc.kresq
+VIMx.UBOOT.mainline.emmc.kresq
+VIMx.Ubuntu-xfce-bionic_Linux-4.9_arm64_V20190917.emmc.kresq
+VIMx.Ubuntu-xfce-bionic_Linux-4.9_arm64_V20191231.emmc.kresq
+VIMx.Ubuntu.mainline.5.5.xfce.bionic.test.emmc.kresq
+VIMx.Volumio.last.emmc.kresq
+```
+Then issue
+
+```
+
+```
+
+### Command to download and write image to a device
+
+```
+curl -jkL <gzipped image URL> -o- | gzip -dc | sudo dd conv=sync of=/dev/YOUR_SD_CARD
+```
+
+
