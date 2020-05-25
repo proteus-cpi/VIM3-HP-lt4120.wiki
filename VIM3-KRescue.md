@@ -29,6 +29,12 @@ khadas@Khadas:~$ curl -sfL dl.khadas.com/.mega | sh -s - -i > /dev/mmcblk0
 ```
 This doe not actually write; but just identifies where (eMMC/SD) image will be written if ```> /dev/mmcblk0``` were used as target.
 
+## Erase eMMC
+
+Follow the instructions here
+
+[https://docs.khadas.com/vim3/HowtoEraseEMMC.html](https://docs.khadas.com/vim3/HowtoEraseEMMC.html)
+
 ## To write Krescue to eMMC or SD
 
 While runninh on the target use:
