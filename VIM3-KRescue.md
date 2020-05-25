@@ -93,4 +93,40 @@ Where `/dev/mmcblk0` is the device corresponding to eMMC ( detected by the -i co
 curl -jkL <gzipped image URL> -o- | gzip -dc | sudo dd conv=sync of=/dev/YOUR_SD_CARD
 ```
 
+## Enable WiFi in Krescue
 
+
+From the khadas forum:
+
+-----------------------------------------------------------
+yes ! i will make WIFI GUI soon
+
+but shell and command line works always
+
+CLIENT/STATION MODE
+```
+wifi.config WIFI_NAME WIFI_PASSWORD
+wifi.client
+SERVER/AP mode
+
+wifi.ap
+OTHER
+
+wifi.on
+wifi.off
+wifi.status
+```
+--------------------------------
+
+But fails with:
+```
+root@Krescue:/# wifi.config SINGTEL-0DD9 0002347225
+grep: /etc/wifi.net.conf: No such file or directory
+[i] reset config
+[i] wifi.config ADD net: "SINGTEL-0DD9", password: "0002347225", prio: 10, disabled: 0 >> /etc/wifi.net.conf
+root@Krescue:/# wifi.client
+[i] stop wifi by wlan: wlan0
+[w] not found firmwares
+# mkdir -p /tmp/wifi_fw_scan
+# mount /dev/mmcblk1p1 -o ro /tmp/wifi_fw_scan
+```
