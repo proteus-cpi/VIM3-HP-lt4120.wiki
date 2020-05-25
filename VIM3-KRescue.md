@@ -78,12 +78,14 @@ VIMx.Volumio.last.emmc.kresq
 Then issue (e.g.)
 
 ```
-curl -s https://dl.khadas.com/.mega | sh -s - VIM3 VIMx.Ubuntu-xfce-bionic_Linux-4.9_arm64_V20191231.emmc.kresq > /dev/mmcblk0
+sudo -s
+curl -s https://dl.khadas.com/.mega | sh -s - -Y VIM3 VIMx.Ubuntu-xfce-bionic_Linux-4.9_arm64_V20191231.emmc.kresq > /dev/mmcblk0
 
 ```
 Where `/dev/mmcblk0` is the device corresponding to eMMC ( detected by the -i command for e.g.).
 
-While running on target use `/dev/mmcblk1` to write to SD card.
+* While running on target use `/dev/mmcblk1` to write to SD card.
+* `sudo -s` is required as otherwise access is denied
 
 ### Command to download and write image to a device
 
